@@ -468,6 +468,191 @@
                 font-size: 15px;
             }
         }
+        /* Tarot Random Pick */
+        .tarot-section {
+            background-color: var(--card-bg);
+            border-radius: var(--card-radius);
+            padding: 20px;
+            margin: 20px 0 30px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(191, 0, 255, 0.2);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tarot-section::before {
+            content: "";
+            position: absolute;
+            inset: -20%;
+            background: radial-gradient(circle at 20% 20%, rgba(0,240,255,0.08), transparent 40%),
+                        radial-gradient(circle at 80% 80%, rgba(191,0,255,0.08), transparent 40%);
+            filter: blur(10px);
+            z-index: 0;
+        }
+
+        .tarot-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tarot-title {
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--secondary);
+            text-shadow: 0 0 6px var(--secondary-glow);
+            letter-spacing: 2px;
+        }
+
+        .tarot-body {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+            position: relative;
+            z-index: 1;
+            justify-items: center;
+        }
+
+        .tarot-card {
+            width: 260px;
+            height: 420px;
+            border-radius: 14px;
+            perspective: 1200px;
+            position: relative;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.35), 0 0 0 1px rgba(0,240,255,0.15) inset;
+            cursor: pointer;
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .tarot-card:hover { animation: pulse 2.5s infinite; }
+
+        .tarot-face {
+            position: absolute;
+            inset: 0;
+            border-radius: 14px;
+            backface-visibility: hidden;
+            overflow: hidden;
+            border: 1px solid rgba(0, 240, 255, 0.28);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tarot-front {
+            background: linear-gradient(180deg, rgba(16,23,41,0.95), rgba(28,35,63,0.95));
+            position: relative;
+        }
+
+        .tarot-front::before {
+            content: "🔮";
+            font-size: 72px;
+            filter: drop-shadow(0 0 12px rgba(0,240,255,0.45));
+        }
+
+        .tarot-front::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 30% 30%, rgba(0,240,255,0.12), transparent 50%),
+                radial-gradient(circle at 70% 70%, rgba(191,0,255,0.12), transparent 50%),
+                repeating-linear-gradient(45deg, rgba(255,255,255,0.05), rgba(255,255,255,0.05) 6px, transparent 6px, transparent 12px);
+            pointer-events: none;
+        }
+
+        .tarot-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(145deg, rgba(53, 73, 109, 0.9), rgba(26, 32, 57, 0.9));
+            position: relative;
+        }
+
+        .tarot-back::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 20%, rgba(255,255,255,0.18), transparent 55%),
+                        radial-gradient(circle at 80% 80%, rgba(255,255,255,0.10), transparent 55%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .tarot-back-content {
+            position: relative;
+            z-index: 2;
+            padding: 18px;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .tarot-name {
+            font-size: 22px;
+            font-weight: 500;
+            line-height: 1.3;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.25);
+        }
+
+        .tarot-orientation {
+            margin-top: 6px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .tarot-keywords {
+            margin-top: 12px;
+            font-size: 13px;
+            color: var(--primary);
+            text-shadow: 0 0 6px rgba(0,240,255,0.35);
+        }
+
+        .tarot-meaning {
+            margin-top: 12px;
+            font-size: 15px;
+            color: var(--text-primary);
+        }
+
+        .tarot-card.flipped { transform: rotateY(180deg); }
+
+        .tarot-card.reversed .tarot-back-content { transform: rotate(180deg); }
+
+        .tarot-card.reveal-shine::after {
+            content: "";
+            position: absolute;
+            top: -60%;
+            left: -140%;
+            width: 260%;
+            height: 260%;
+            background: linear-gradient(120deg, rgba(255,255,255,0.0) 40%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0.0) 60%);
+            transform: rotate(25deg);
+            animation: tarot-shine 800ms ease-in;
+            pointer-events: none;
+        }
+
+        @keyframes tarot-shine {
+            to { left: 200%; }
+        }
+
+        .tarot-actions {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .action-button.secondary {
+            background: linear-gradient(135deg, #2a315c, #3b1f5a);
+            border: 1px solid rgba(191,0,255,0.35);
+        }
+
+        @media (max-width: 480px) {
+            .tarot-card { width: 220px; height: 360px; }
+        }
     </style>
 </head>
 <body>
@@ -479,6 +664,30 @@
     </header>
 
     <main class="app-content">
+        <section class="tarot-section">
+            <div class="tarot-header">
+                <div class="tarot-title">塔罗随机抽取</div>
+            </div>
+            <div class="tarot-body">
+                <div class="tarot-card" onclick="tarotDraw()">
+                    <div class="tarot-face tarot-front"></div>
+                    <div class="tarot-face tarot-back">
+                        <div class="tarot-back-content">
+                            <div>
+                                <div class="tarot-name" id="tarot-name">—</div>
+                                <div class="tarot-orientation" id="tarot-orientation">正位 / 逆位</div>
+                                <div class="tarot-keywords" id="tarot-keywords">关键词：—</div>
+                            </div>
+                            <div class="tarot-meaning" id="tarot-meaning">点击上方卡牌或“抽取命运”</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tarot-actions">
+                    <button class="action-button" onclick="tarotDraw()">抽取命运</button>
+                    <button class="action-button secondary" onclick="tarotReset()">重置塔罗</button>
+                </div>
+            </div>
+        </section>
         <div class="instruction-card">
             <h2 class="instruction-title">跨维使用指南</h2>
             <div class="instruction-content">
@@ -563,6 +772,82 @@
             { value: "否", cardClass: "is-no" },
             { value: "未知", cardClass: "is-unknown" }
         ];
+
+        // ————— Tarot: Major Arcana dataset and logic —————
+        const majorArcana = [
+            { no: 0, zh: "愚者", en: "The Fool", keywords: ["新开始", "自由", "冒险"], upright: "拥抱未知与可能，轻装上路，顺着直觉迈出第一步。", reversed: "冲动与天真带来偏差，先确认基础与方向再行动。" },
+            { no: 1, zh: "魔术师", en: "The Magician", keywords: ["意志", "专注", "资源"], upright: "专注与意志将想法化为现实，善用手边的一切资源。", reversed: "分心或自我怀疑使力量分散，谨防口号多于行动。" },
+            { no: 2, zh: "女祭司", en: "The High Priestess", keywords: ["直觉", "秘密", "潜意识"], upright: "静心倾听内在声音，答案已在你心底。", reversed: "忽视直觉或被隐秘蒙蔽，澄清事实与感受。" },
+            { no: 3, zh: "皇后", en: "The Empress", keywords: ["丰饶", "滋养", "创造"], upright: "美与丰饶涌现，滋养自己并孕育新的创造。", reversed: "过度付出导致枯竭，先填满自己再给予他人。" },
+            { no: 4, zh: "皇帝", en: "The Emperor", keywords: ["秩序", "边界", "权威"], upright: "建立清晰结构与边界，令计划稳健前行。", reversed: "僵化与控制欲过强，适度放松与授权。" },
+            { no: 5, zh: "教皇", en: "The Hierophant", keywords: ["传统", "学习", "仪式"], upright: "遵循经过时间验证的智慧，向导师或体系求教。", reversed: "质疑惯例与权威，寻找更合适你的道路。" },
+            { no: 6, zh: "恋人", en: "The Lovers", keywords: ["选择", "关系", "合一"], upright: "做出与价值一致的选择，关系因坦诚而深化。", reversed: "分歧与犹豫需被直面，对齐价值后再决定。" },
+            { no: 7, zh: "战车", en: "The Chariot", keywords: ["意志", "胜利", "掌控"], upright: "以纪律与专注驾驭多股力量，驶向胜利。", reversed: "方向与节奏失控，先重整目标再加速。" },
+            { no: 8, zh: "力量", en: "Strength", keywords: ["勇气", "温柔", "自持"], upright: "以温柔的力量驯服内心的兽，勇而不躁。", reversed: "自我怀疑削弱行动，练习自我接纳与耐心。" },
+            { no: 9, zh: "隐者", en: "The Hermit", keywords: ["内省", "指引", "独处"], upright: "退后一步内观本心，智慧在安静中显现。", reversed: "过度退缩导致孤立，适时回到人群。" },
+            { no: 10, zh: "命运之轮", en: "Wheel of Fortune", keywords: ["周期", "转机", "变化"], upright: "潮起潮落迎来转机，顺势而为乘风而上。", reversed: "重复旧循环，改变从打破惯性开始。" },
+            { no: 11, zh: "正义", en: "Justice", keywords: ["公平", "真相", "因果"], upright: "如实以告与权衡利弊，承担选择的后果。", reversed: "偏见或不公蒙蔽判断，回到事实与证据。" },
+            { no: 12, zh: "倒吊人", en: "The Hanged Man", keywords: ["视角", "暂停", "奉献"], upright: "以全新视角理解局势，短暂停顿孕育突破。", reversed: "抗拒放下使停滞更久，练习臣服与转念。" },
+            { no: 13, zh: "死神", en: "Death", keywords: ["结束", "转化", "重生"], upright: "旧章落幕，新章开启，放手才能迎新。", reversed: "拖延必要的告别，温柔而果断地清理。" },
+            { no: 14, zh: "节制", en: "Temperance", keywords: ["平衡", "调和", "节奏"], upright: "在对立中调和，找到恰到好处的比例。", reversed: "过度或不足皆失衡，回到中道与节律。" },
+            { no: 15, zh: "恶魔", en: "The Devil", keywords: ["束缚", "诱惑", "成瘾"], upright: "看清枷锁其实可解，选择自由而非依赖。", reversed: "从执念与恐惧中解脱，夺回主导权。" },
+            { no: 16, zh: "高塔", en: "The Tower", keywords: ["崩塌", "突变", "觉醒"], upright: "旧结构轰然倒塌，真相之光带来清醒。", reversed: "延迟的崩塌更猛烈，主动修正以减震。" },
+            { no: 17, zh: "星星", en: "The Star", keywords: ["希望", "治愈", "灵感"], upright: "黑夜里仍有星光，相信并温柔修复。", reversed: "失望使光被遮蔽，重建信念与自我照料。" },
+            { no: 18, zh: "月亮", en: "The Moon", keywords: ["幻象", "恐惧", "潜意识"], upright: "在迷雾中缓步前行，承认不确定而不停下。", reversed: "迷雾开始散去，真相逐渐明确。" },
+            { no: 19, zh: "太阳", en: "The Sun", keywords: ["喜悦", "清晰", "生命力"], upright: "光明与成功降临，坦然享受与分享。", reversed: "短暂的阴影遮光，别让自我否定夺走喜悦。" },
+            { no: 20, zh: "审判", en: "Judgement", keywords: ["觉醒", "召唤", "复苏"], upright: "听见灵魂的召唤，做出清醒而新的选择。", reversed: "过度自我批判阻碍复苏，练习宽恕与重生。" },
+            { no: 21, zh: "世界", en: "The World", keywords: ["完成", "整合", "圆满"], upright: "一段旅程圆满落幕，整合所得迈向更广阔。", reversed: "未竟之事待收尾，补完后再开启新章。" },
+        ];
+
+        function tarotRandomPick() {
+            const index = Math.floor(Math.random() * majorArcana.length);
+            const reversed = Math.random() < 0.45; // 约 45% 概率逆位
+            return { card: majorArcana[index], reversed };
+        }
+
+        function tarotDraw() {
+            const container = document.querySelector('.tarot-card');
+            const nameEl = document.getElementById('tarot-name');
+            const orientationEl = document.getElementById('tarot-orientation');
+            const keywordsEl = document.getElementById('tarot-keywords');
+            const meaningEl = document.getElementById('tarot-meaning');
+
+            const { card, reversed } = tarotRandomPick();
+
+            nameEl.textContent = `${card.zh} (${card.en})`;
+            orientationEl.textContent = reversed ? '逆位' : '正位';
+            keywordsEl.textContent = `关键词：${card.keywords.join('・')}`;
+            meaningEl.textContent = reversed ? card.reversed : card.upright;
+
+            container.classList.toggle('reversed', reversed);
+            container.classList.add('flipped');
+
+            triggerTarotShine(container);
+            playFlipSound();
+        }
+
+        function tarotReset() {
+            const container = document.querySelector('.tarot-card');
+            const nameEl = document.getElementById('tarot-name');
+            const orientationEl = document.getElementById('tarot-orientation');
+            const keywordsEl = document.getElementById('tarot-keywords');
+            const meaningEl = document.getElementById('tarot-meaning');
+
+            container.classList.remove('flipped', 'reveal-shine', 'reversed');
+            nameEl.textContent = '—';
+            orientationEl.textContent = '正位 / 逆位';
+            keywordsEl.textContent = '关键词：—';
+            meaningEl.textContent = '点击上方卡牌或“抽取命运”';
+
+            playResetSound();
+        }
+
+        function triggerTarotShine(el) {
+            el.classList.remove('reveal-shine');
+            // 触发重排以重启动画
+            void el.offsetWidth; 
+            el.classList.add('reveal-shine');
+        }
 
         function flipCard(card) {
             if (card.classList.contains('flipped')) return;
